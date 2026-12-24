@@ -64,11 +64,3 @@ variable "kms_key_arn" {
   type        = string
   default     = null
 }
-
-variable "allowed_ip_ranges" {
-  description = "A list of IP ranges that are allowed to assume the role."
-  type        = list(string)
-  default = [
-    # Add your IP ranges here
-  ]
-}

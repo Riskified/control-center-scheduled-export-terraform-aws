@@ -36,30 +36,8 @@ locals {
         }
       EOT
   }] : []
-  iprestriction_policy = length(var.allowed_ip_ranges) > 0 ? [
-    {
-      name   = "IPRestriction"
-      policy = <<-EOT
-      {
-        "Version": "2012-10-17",
-          "Statement": [
-            {
-              "Effect": "Deny",
-              "Action": "*",
-              "Resource": "*",
-              "Condition": {
-                "NotIpAddress": {
-                  "aws:SourceIp": ${jsonencode(var.allowed_ip_ranges)}
-                }
-              }
-            }
-          ]
-        }
-      EOT
-    }
-  ] : []
 
-  policy = concat(local.s3_policy, local.kms_policy, local.iprestriction_policy)
+  policy = concat(local.s3_policy, local.kms_policy)
 }
 
 resource "aws_iam_role" "r" {
